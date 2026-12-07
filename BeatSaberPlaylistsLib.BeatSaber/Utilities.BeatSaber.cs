@@ -89,9 +89,10 @@ namespace BeatSaberPlaylistsLib
         /// <returns></returns>
         public static Stream? GetStreamFromBeatmap(BeatSaber::BeatmapLevel? beatmapLevel)
         {
-            if (beatmapLevel is { hasPrecalculatedData: false } && SongCore.Collections.GetLoadedSaveData(beatmapLevel.levelID) is { standardLevelInfoSaveData: not null } loadedSaveData)
+            if (beatmapLevel is { hasPrecalculatedData: false } && SongCore.Loader.CustomLevelLoader?._loadedBeatmapSaveData is { } loadedSaveDatas
+                && loadedSaveDatas.TryGetValue(beatmapLevel.levelID, out var loadedSaveData))
             {
-                var fileName = loadedSaveData.standardLevelInfoSaveData.coverImageFilename;
+                var fileName = loadedSaveData.standardLevelInfoSaveData?.coverImageFilename ?? loadedSaveData.beatmapLevelSaveData?.coverImageFilename;
                 var customLevelPath = loadedSaveData.customLevelFolderInfo.folderPath;
                 if (!string.IsNullOrEmpty(fileName))
                 {

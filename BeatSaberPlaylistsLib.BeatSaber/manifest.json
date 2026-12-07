@@ -5,10 +5,10 @@
   "author": "",
   "version": "0.0.0",
   "description": "",
-  "gameVersion": "1.37.4",
+  "gameVersion": "1.46.0",
   "dependsOn": {
     "BSIPA": "^4.2.1",
-    "SongCore": "^3.14.8",
+    "SongCore": "^3.16.0",
     "System.IO.Compression": "^4.6.57"
   }
 }
